@@ -1,0 +1,557 @@
+/* Root variables for the new colour palette */
+:root {
+  /* New colour palette inspired by espresso, cannelle et crème */
+  --primary: #5A3B37;       /* Espresso brown for dark backgrounds */
+  --secondary: #B85C38;     /* Warm cinnamon accent colour */
+  --accent: #D7B377;        /* Gold‑beige accent used for highlights */
+  --highlight: #EEA47F;     /* Peach highlight for subtle emphasis */
+  --light: #F5EFE7;         /* Cream background */
+  --dark: #2A1F1D;          /* Dark chocolate */
+  --overlay: rgba(0, 0, 0, 0.5); /* Slightly stronger overlay for hero */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Karla', sans-serif;
+  color: var(--dark);
+  background-color: var(--light);
+  line-height: 1.6;
+}
+
+/* Utilities */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Navigation bar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--light);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  z-index: 999;
+}
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+}
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--secondary);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 500;
+  position: relative;
+}
+.nav-links a:hover::after,
+.nav-links a:focus::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--secondary);
+}
+/* Burger button for mobile */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.nav-toggle .burger {
+  width: 25px;
+  height: 3px;
+  background-color: var(--primary);
+  transition: transform 0.3s ease;
+}
+
+/* Hero section */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+}
+.hero-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlay);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+/* Hero content styles */
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: 3.2rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.2;
+}
+.hero-sub {
+  font-size: 1.4rem;
+  margin-bottom: 1.8rem;
+  font-weight: 400;
+}
+
+/* Button styles */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn.primary {
+  background-color: var(--secondary);
+  color: var(--light);
+}
+.btn.primary:hover,
+.btn.primary:focus {
+  background-color: #9d4c33;
+}
+.btn.secondary {
+  background-color: transparent;
+  border: 2px solid var(--secondary);
+  color: var(--secondary);
+}
+.btn.secondary:hover,
+.btn.secondary:focus {
+  background-color: var(--secondary);
+  color: var(--light);
+}
+
+/* Accent highlight used in hero headline */
+.highlight {
+  background-color: var(--highlight);
+  color: var(--dark);
+  padding: 0 0.3rem;
+  border-radius: 2px;
+}
+
+/* Accent word styling for hero */
+.accent-word {
+  color: var(--highlight);
+}
+
+/* Generic section styling */
+.section {
+  padding: 80px 0;
+}
+.section h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+  text-align: center;
+}
+
+/* Skewed edges for menu section */
+.menu-section {
+  position: relative;
+  overflow: hidden;
+}
+.menu-section::before,
+.menu-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background-color: var(--light);
+  z-index: -1;
+}
+.menu-section::before {
+  top: -40px;
+  transform: skewY(-3deg);
+  transform-origin: top left;
+}
+.menu-section::after {
+  bottom: -40px;
+  transform: skewY(3deg);
+  transform-origin: bottom left;
+}
+
+/* Menu section */
+/* Menu section (not used, fallback styles updated) */
+.menu-section {
+  background-color: var(--light);
+}
+.menu-category {
+  margin-bottom: 2rem;
+}
+.menu-category h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+  color: var(--primary);
+}
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.menu-list li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding: 0.6rem 0;
+}
+.menu-list li span:first-child {
+  max-width: 70%;
+}
+.price {
+  white-space: nowrap;
+  margin-left: 1rem;
+}
+.menu-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* About section */
+.about-section {
+  background-color: var(--highlight);
+  color: var(--dark);
+}
+.about-container {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.about-text p {
+  text-align: justify;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.about-section h2 {
+  color: var(--dark);
+}
+.about-img img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+@media (max-width: 768px) {
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+  .about-img {
+    order: -1;
+  }
+}
+
+/* Gallery section */
+.gallery-section {
+  background-color: var(--light);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.gallery-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+
+/* Override heading colour in offer section */
+.offre-section h2 {
+  color: #fff;
+}
+
+
+/* Hours section */
+.hours-section {
+  background-color: var(--light);
+}
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.hours-table th,
+.hours-table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  text-align: left;
+}
+.hours-table th {
+  background-color: var(--secondary);
+  color: #fff;
+}
+.closure-note {
+  margin-top: 1rem;
+  font-style: italic;
+}
+.hours-cta {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* Contact section */
+.contact-section {
+  background-color: var(--light);
+  color: var(--primary);
+}
+.contact-container {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+}
+.contact-info p {
+  margin: 0.4rem 0;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+.contact-form label {
+  margin-top: 0.8rem;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 0.6rem;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  font-family: inherit;
+  background-color: #fff;
+  color: var(--primary);
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+}
+.contact-form button {
+  margin-top: 1rem;
+  align-self: start;
+}
+.map-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+  overflow: hidden;
+}
+.map-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--dark);
+  color: var(--light);
+  padding: 1rem 0;
+  font-size: 0.9rem;
+}
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.footer-links a {
+  color: var(--highlight);
+  text-decoration: none;
+  margin: 0 0.5rem;
+  font-weight: 500;
+}
+.footer-links a:hover,
+.footer-links a:focus {
+  text-decoration: underline;
+}
+
+/* Drinks section */
+.boissons-section {
+  background-color: var(--light);
+}
+.drink-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.drink-card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.drink-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+.drink-card .icon {
+  font-size: 2.4rem;
+  color: var(--secondary);
+  margin-bottom: 1rem;
+}
+.drink-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+.drink-card p {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--primary);
+}
+
+/* Daily deal & newsletter section */
+.deal-section {
+  background-color: var(--primary);
+  color: var(--light);
+}
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.deal-card {
+  background-color: var(--light);
+  color: var(--dark);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+.deal-card h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  color: var(--primary);
+}
+.deal-card p {
+  margin-bottom: 1.2rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.newsletter-card {
+  background-color: var(--accent);
+}
+.newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.newsletter-form input[type="email"] {
+  flex: 1 1 auto;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.newsletter-form button {
+  flex: 0 0 auto;
+  padding: 0.6rem 1.2rem;
+}
+
+/* Offer section */
+.offre-section {
+  position: relative;
+  background-image: url('images/swirl.png');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  overflow: hidden;
+}
+.offre-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+}
+.offre-container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.offre-container h2 {
+  color: #fff;
+}
+.offre-text {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    right: 0;
+    background-color: var(--light);
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    width: 200px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+  }
+  .nav-links.open {
+    transform: translateX(0);
+  }
+  .nav-toggle {
+    display: flex;
+  }
+}
